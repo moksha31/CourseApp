@@ -225,7 +225,7 @@ npx expo prebuild && cd android && ./gradlew assembleRelease
 
 ## Build APK
 
-[Download APK](./apk/courseapp-release.apk)
+Unzip apk/app-release.apk.zip and install apk/app-release.apk on your device
 
 ## 🎨 Demo Video
 
