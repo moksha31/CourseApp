@@ -223,6 +223,16 @@ npx expo prebuild && cd android && ./gradlew assembleRelease
 # android/app/build/outputs/apk/release/app-release.apk
 ```
 
+## Demo Videos
+
+**IPhone 13 mini(Simulator)**
+
+[Link](https://drive.google.com/file/d/1N2e5IRJeJ_8qfDHDJ0lTn0TNmBUAPCZm/view?usp=sharing)
+
+**Samsung Galaxy F62(Real Device)**
+
+[Link](https://drive.google.com/file/d/1wCbGj3Q_EdvvHZOJU6zCTjO2ZM7i4gFK/view?usp=drive_link)
+
 ## Build APK
 
 Unzip apk/app-release.apk.zip and install apk/app-release.apk on your device
