@@ -235,7 +235,7 @@ Unzip apk/app-release.apk.zip and install apk/app-release.apk on your device
 
 **Samsung Galaxy F62(Real Device)**
 
-<video controls src="Screen_Recording_20260212_175932_CourseApp.mp4" title="Title"></video>
+<video controls src="Screen_Recording_20260212_175932_CourseApp (1).mp4" title="Title"></video>
 
 ## 🎨 Screenshots
 
