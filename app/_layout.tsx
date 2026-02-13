@@ -1,24 +1,50 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import * as Sentry from "@sentry/react-native";
+import Constants from "expo-constants";
+import { Stack } from "expo-router";
+import { useEffect } from "react";
+import { AuthProvider } from "../contexts/AuthContext";
+import { LanguageProvider } from "../contexts/LanguageContext";
+import { ThemeProvider } from "../contexts/ThemeContext";
+import "../global.css";
+import "../services/i18n";
+import { NotificationService } from "../services/notifications";
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
+// Initialize Sentry
+Sentry.init({
+  dsn:
+    Constants.expoConfig?.extra?.sentryDsn ||
+    process.env.EXPO_PUBLIC_SENTRY_DSN,
+  debug: __DEV__,
+  tracesSampleRate: 1.0,
+  _experiments: {
+    profilesSampleRate: 1.0,
+  },
+  integrations: [Sentry.reactNativeTracingIntegration()],
+});
 
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
+function RootLayout() {
+  useEffect(() => {
+    NotificationService.initialize();
+  }, []);
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
+    <ThemeProvider>
+      <LanguageProvider>
+        <AuthProvider>
+          <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="index" />
+            <Stack.Screen name="(auth)" />
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen
+              name="course/[id]"
+              options={{ presentation: "modal" }}
+            />
+            <Stack.Screen name="viewer/[id]" />
+          </Stack>
+        </AuthProvider>
+      </LanguageProvider>
     </ThemeProvider>
   );
 }
+
+export default Sentry.wrap(RootLayout);
